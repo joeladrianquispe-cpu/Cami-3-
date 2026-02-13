@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Para Cami 💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:black;
+    color:white;
+}
+
+/* GALAXIA */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.contenido{
+    text-align:center;
+    padding:18vh 10vw;
+    animation:aparecer 2s ease;
+}
+
+h1{
+    font-size:3em;
+    color:#ffd6f6;
+    text-shadow:0 0 25px pink;
+}
+
+.frase{
+    font-size:1.6em;
+    margin-top:25px;
+    min-height:70px;
+    text-shadow:0 0 15px #ff9ae6;
+}
+
+.corazon{
+    position:absolute;
+    color:pink;
+    animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+@keyframes aparecer{
+    from{opacity:0;transform:scale(.8);}
+    to{opacity:1;transform:scale(1);}
+}
+
+/* SNOOPY */
+.snoopy{
+    width:120px;
+    margin-top:30px;
+    animation:latido 2s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+.boton{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:12px 18px;
+    border:none;
+    border-radius:25px;
+    background:#ffd6f6;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxia"></canvas>
+
+<div class="contenido">
+    <h1>Cami 💗</h1>
+    <div class="frase" id="frase"></div>
+
+    <!-- Imagen estilo Snoopy (puedes reemplazar por otra si deseas) -->
+    <img class="snoopy" src="https://i.imgur.com/4AiXzf8.png">
+</div>
+
+<button class="boton" onclick="activarMusica()">💗 Toca aquí</button>
+
+<!-- Música -->
+<iframe id="musica"
+src="https://www.youtube.com/embed/V1JnHIS3Vpg?enablejsapi=1&loop=1&playlist=V1JnHIS3Vpg"
+allow="autoplay"
+style="display:none;">
+</iframe>
+
+<script>
+// GALAXIA 3D
+const canvas=document.getElementById("galaxia");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let estrellas=[];
+for(let i=0;i<300;i++){
+    estrellas.push({
+        x:Math.random()*canvas.width-canvas.width/2,
+        y:Math.random()*canvas.height-canvas.height/2,
+        z:Math.random()*canvas.width
+    });
+}
+
+function animar(){
+    ctx.fillStyle="black";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    for(let e of estrellas){
+        e.z-=2;
+        if(e.z<=0)e.z=canvas.width;
+
+        let k=128/e.z;
+        let px=e.x*k+canvas.width/2;
+        let py=e.y*k+canvas.height/2;
+
+        let size=(1-e.z/canvas.width)*3;
+        ctx.fillStyle="white";
+        ctx.fillRect(px,py,size,size);
+    }
+    requestAnimationFrame(animar);
+}
+animar();
+
+
+// FRASES PERSONALIZADAS
+const frases=[
+"Te quiero mucho, Cami 💕",
+"Eres mi lugar favorito 🌙",
+"Contigo todo es más bonito ✨",
+"Gracias por existir en mi vida 💗",
+"Joel te ama con todo su corazón 🌌",
+"Eres mi paz, mi alegría y mi hogar 🏡",
+"Siempre tú… siempre nosotros ❤️",
+"Mi universo es mejor contigo 💫"
+];
+
+let i=0;
+function cambiarFrase(){
+    document.getElementById("frase").innerText=frases[i];
+    i=(i+1)%frases.length;
+}
+setInterval(cambiarFrase,3000);
+cambiarFrase();
+
+
+// CORAZONES
+function crearCorazon(){
+    const c=document.createElement("div");
+    c.className="corazon";
+    c.innerText="💗";
+    c.style.left=Math.random()*100+"vw";
+    c.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+}
+setInterval(crearCorazon,500);
+
+
+// ACTIVAR MUSICA
+function activarMusica(){
+    let iframe=document.getElementById("musica");
+    iframe.src+="&autoplay=1";
+}
+</script>
+
+</body>
+</html>
